@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Flipdd — Product &amp; AI Tools Studio</title>
+<style>
+  :root{
+    --bg:#0b0c10;
+    --panel:#13151a;
+    --panel-2:#181b22;
+    --line:#262a33;
+    --text:#e7e9ee;
+    --text-dim:#9aa0ad;
+    --text-faint:#5d6270;
+    --accent:#5b8def;
+    --accent-soft:#1c2a44;
+    --display:'Sora','Inter',sans-serif;
+    --body:'Inter',sans-serif;
+    --mono:'IBM Plex Mono',monospace;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html,body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    font-size:16px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:var(--accent); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+
+  :focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
+
+  @media (prefers-reduced-motion: no-preference){
+    .reveal{
+      opacity:0;
+      transform:translateY(16px);
+      animation:reveal .7s ease forwards;
+    }
+  }
+  @keyframes reveal{
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ---------------- NAV ---------------- */
+  nav{
+    border-bottom:1px solid var(--line);
+    position:sticky;
+    top:0;
+    background:rgba(11,12,16,0.85);
+    backdrop-filter:blur(10px);
+    z-index:40;
+  }
+  .nav-inner{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 0;
+  }
+  .logo{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:1.15rem;
+    letter-spacing:-0.01em;
+  }
+  .logo span{color:var(--accent);}
+  .nav-links{
+    display:flex;
+    gap:32px;
+    font-size:.92rem;
+    color:var(--text-dim);
+  }
+  .nav-links a{color:var(--text-dim);}
+  .nav-links a:hover{color:var(--text); text-decoration:none;}
+  .nav-cta{
+    border:1px solid var(--line);
+    padding:8px 18px;
+    border-radius:6px;
+    font-size:.88rem;
+    color:var(--text);
+    transition:border-color .2s, background .2s;
+  }
+  .nav-cta:hover{
+    border-color:var(--accent);
+    background:var(--accent-soft);
+    text-decoration:none;
+  }
+  @media (max-width:760px){
+    .nav-links{display:none;}
+  }
+
+  /* ---------------- HERO ---------------- */
+  .hero{
+    padding:96px 0 80px;
+    border-bottom:1px solid var(--line);
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    top:-200px; right:-200px;
+    width:520px; height:520px;
+    background:radial-gradient(circle, rgba(91,141,239,0.16), transparent 70%);
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:.78rem;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:18px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow .dot{
+    width:6px;height:6px;border-radius:50%;
+    background:var(--accent);
+    display:inline-block;
+  }
+  .hero h1{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(2.4rem, 5.4vw, 3.6rem);
+    line-height:1.12;
+    letter-spacing:-0.015em;
+    max-width:760px;
+  }
+  .hero h1 .accent{color:var(--accent);}
+  .hero p.lead{
+    margin-top:22px;
+    font-size:1.08rem;
+    color:var(--text-dim);
+    max-width:600px;
+  }
+  .hero-meta{
+    margin-top:36px;
+    display:flex;
+    gap:36px;
+    flex-wrap:wrap;
+  }
+  .hero-meta .item{
+    font-size:.88rem;
+    color:var(--text-dim);
+  }
+  .hero-meta .item b{
+    display:block;
+    font-family:var(--display);
+    font-size:1.05rem;
+    font-weight:600;
+    color:var(--text);
+    margin-bottom:2px;
+  }
+
+  /* ---------------- FOUNDER ---------------- */
+  .founder{
+    padding:80px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .founder-grid{
+    display:grid;
+    grid-template-columns:200px 1fr;
+    gap:48px;
+    align-items:start;
+  }
+  @media (max-width:700px){
+    .founder-grid{grid-template-columns:1fr; gap:28px;}
+  }
+  .avatar{
+    width:120px; height:120px;
+    border-radius:14px;
+    background:linear-gradient(135deg, var(--accent-soft), var(--panel-2));
+    border:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:var(--display);
+    font-size:2.4rem;
+    font-weight:700;
+    color:var(--accent);
+  }
+  .founder-name{
+    font-family:var(--display);
+    font-size:1.5rem;
+    font-weight:700;
+    margin-top:18px;
+  }
+  .founder-role{
+    color:var(--text-dim);
+    font-size:.9rem;
+    margin-top:4px;
+  }
+  .founder-bio p{
+    color:var(--text-dim);
+    margin-bottom:14px;
+    max-width:620px;
+  }
+  .founder-bio p:first-child{
+    color:var(--text);
+    font-size:1.05rem;
+  }
+
+  /* ---------------- SECTION HEADS ---------------- */
+  .section{
+    padding:80px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .section-label{
+    font-family:var(--mono);
+    font-size:.78rem;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--text-faint);
+    margin-bottom:12px;
+  }
+  .section h2{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(1.7rem, 3.4vw, 2.3rem);
+    letter-spacing:-0.01em;
+    max-width:600px;
+  }
+  .section .section-sub{
+    margin-top:14px;
+    color:var(--text-dim);
+    max-width:600px;
+  }
+
+  /* ---------------- SERVICES ---------------- */
+  .services{
+    margin-top:48px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  @media (max-width:760px){
+    .services{grid-template-columns:1fr;}
+  }
+  .service{
+    background:var(--panel);
+    padding:28px 26px;
+  }
+  .service .tag{
+    font-family:var(--mono);
+    font-size:.74rem;
+    color:var(--accent);
+    letter-spacing:.06em;
+    margin-bottom:14px;
+  }
+  .service h3{
+    font-family:var(--display);
+    font-size:1.08rem;
+    font-weight:600;
+    margin-bottom:10px;
+  }
+  .service p{
+    font-size:.92rem;
+    color:var(--text-dim);
+  }
+
+  /* ---------------- WORK / PROJECTS ---------------- */
+  .work-list{
+    margin-top:48px;
+    display:flex;
+    flex-direction:column;
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .work-item{
+    background:var(--panel);
+    padding:32px;
+    display:grid;
+    grid-template-columns:48px 1fr auto;
+    gap:24px;
+    align-items:start;
+    transition:background .2s;
+  }
+  .work-item:hover{background:var(--panel-2);}
+  @media (max-width:700px){
+    .work-item{grid-template-columns:1fr; gap:14px;}
+  }
+  .work-index{
+    font-family:var(--mono);
+    font-size:.85rem;
+    color:var(--text-faint);
+    padding-top:4px;
+  }
+  .work-body h3{
+    font-family:var(--display);
+    font-size:1.18rem;
+    font-weight:600;
+    margin-bottom:8px;
+  }
+  .work-body .work-desc{
+    color:var(--text-dim);
+    font-size:.94rem;
+    margin-bottom:14px;
+    max-width:540px;
+  }
+  .work-features{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .work-features span{
+    font-size:.78rem;
+    font-family:var(--mono);
+    color:var(--text-dim);
+    background:var(--panel-2);
+    border:1px solid var(--line);
+    padding:5px 11px;
+    border-radius:5px;
+  }
+  .work-stack{
+    text-align:right;
+    font-family:var(--mono);
+    font-size:.8rem;
+    color:var(--text-faint);
+    line-height:1.9;
+    white-space:nowrap;
+  }
+  @media (max-width:700px){
+    .work-stack{text-align:left;}
+  }
+  .status-badge{
+    display:inline-block;
+    font-family:var(--mono);
+    font-size:.7rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    padding:3px 9px;
+    border-radius:4px;
+    border:1px solid var(--line);
+    color:var(--text-dim);
+    margin-bottom:10px;
+  }
+  .status-badge.featured{
+    color:var(--accent);
+    border-color:var(--accent-soft);
+    background:var(--accent-soft);
+  }
+
+  /* ---------------- PROCESS ---------------- */
+  .process{
+    margin-top:48px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:28px;
+  }
+  @media (max-width:900px){
+    .process{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:560px){
+    .process{grid-template-columns:1fr;}
+  }
+  .step{
+    border-top:2px solid var(--accent);
+    padding-top:16px;
+  }
+  .step .step-num{
+    font-family:var(--mono);
+    font-size:.78rem;
+    color:var(--text-faint);
+    margin-bottom:10px;
+  }
+  .step h3{
+    font-family:var(--display);
+    font-size:1.02rem;
+    font-weight:600;
+    margin-bottom:8px;
+  }
+  .step p{
+    font-size:.9rem;
+    color:var(--text-dim);
+  }
+
+  /* ---------------- CTA ---------------- */
+  .cta{
+    padding:90px 0;
+    text-align:center;
+  }
+  .cta h2{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(2rem, 4.4vw, 2.8rem);
+    letter-spacing:-0.01em;
+    max-width:620px;
+    margin:0 auto;
+  }
+  .cta p{
+    color:var(--text-dim);
+    margin:18px auto 32px;
+    max-width:480px;
+  }
+  .cta-buttons{
+    display:flex;
+    justify-content:center;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:.95rem;
+    padding:13px 28px;
+    border-radius:7px;
+    transition:all .2s;
+  }
+  .btn-primary{
+    background:var(--accent);
+    color:#0b0c10;
+  }
+  .btn-primary:hover{
+    background:#7ba3f5;
+    text-decoration:none;
+  }
+  .btn-secondary{
+    border:1px solid var(--line);
+    color:var(--text);
+  }
+  .btn-secondary:hover{
+    border-color:var(--accent);
+    text-decoration:none;
+  }
+
+  /* ---------------- FOOTER ---------------- */
+  footer{
+    border-top:1px solid var(--line);
+    padding:36px 0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+    font-size:.85rem;
+    color:var(--text-faint);
+  }
+  footer .logo{font-size:1rem;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <div class="logo">flip<span>dd</span></div>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="nav-cta">Start a project</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="dot"></span>Available for new projects</div>
+    <h1 class="reveal" style="animation-delay:.05s">
+      AI-powered web tools, built for <span class="accent">people who actually use them.</span>
+    </h1>
+    <p class="lead reveal" style="animation-delay:.1s">
+      Flipdd is a small product studio designing and building practical AI tools, dashboards, and web applications — from first concept through to a finished, working product.
+    </p>
+    <div class="hero-meta reveal" style="animation-delay:.15s">
+      <div class="item"><b>5+</b>Active project tracks</div>
+      <div class="item"><b>AI-first</b>Built around LLM &amp; API integrations</div>
+      <div class="item"><b>End-to-end</b>Design, build, and deploy</div>
+    </div>
+  </div>
+</section>
+
+<section class="founder">
+  <div class="wrap">
+    <div class="founder-grid reveal">
+      <div>
+        <div class="avatar">FD</div>
+        <div class="founder-name">Founder, Flipdd</div>
+        <div class="founder-role">Product &amp; Software Development</div>
+      </div>
+      <div class="founder-bio">
+        <p>Flipdd is run by an independent developer focused on building AI-driven products from the ground up — from early prototypes to client-ready applications.</p>
+        <p>The work centers on practical, well-scoped builds: study and productivity tools, content and resume generators, marketplaces, and personal AI dashboards. Each project is approached with a clear architecture, sensible technology choices, and an eye toward what the end user will actually need.</p>
+        <p>Available for freelance engagements, MVP builds, and ongoing product development for local businesses and individual founders.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="section-label reveal">Services</div>
+    <h2 class="reveal" style="animation-delay:.05s">What Flipdd builds</h2>
+    <p class="section-sub reveal" style="animation-delay:.1s">A focused set of services, all centred on practical AI integration and clean, usable interfaces.</p>
+
+    <div class="services reveal" style="animation-delay:.15s">
+      <div class="service">
+        <div class="tag">01 / AI INTEGRATION</div>
+        <h3>AI-powered tools</h3>
+        <p>Chat assistants, summarizers, and content generators built on top of LLM APIs and tailored to a specific workflow.</p>
+      </div>
+      <div class="service">
+        <div class="tag">02 / WEB APPLICATIONS</div>
+        <h3>Full-stack web apps</h3>
+        <p>React and Node-based applications with databases, authentication, and dashboards — built for real users, not just demos.</p>
+      </div>
+      <div class="service">
+        <div class="tag">03 / MVP &amp; PROTOTYPES</div>
+        <h3>Product MVPs</h3>
+        <p>Fast, focused builds that prove out an idea — clear scope, working core features, ready to test with real users.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="work">
+  <div class="wrap">
+    <div class="section-label reveal">Selected Work</div>
+    <h2 class="reveal" style="animation-delay:.05s">Project portfolio</h2>
+    <p class="section-sub reveal" style="animation-delay:.1s">A snapshot of current and recently scoped projects — spanning AI tools, productivity apps, and small-business platforms.</p>
+
+    <div class="work-list reveal" style="animation-delay:.15s">
+
+      <div class="work-item">
+        <div class="work-index">01</div>
+        <div class="work-body">
+          <div class="status-badge featured">Featured</div>
+          <h3>AI Study Assistant</h3>
+          <p class="work-desc">A web app that helps students summarize notes, get answers from uploaded material, and generate personalized study plans.</p>
+          <div class="work-features">
+            <span>Note summarization</span>
+            <span>Q&amp;A from documents</span>
+            <span>Study planning</span>
+          </div>
+        </div>
+        <div class="work-stack">
+          React<br>Node.js<br>OpenAI API<br>MongoDB
+        </div>
+      </div>
+
+      <div class="work-item">
+        <div class="work-index">02</div>
+        <div class="work-body">
+          <div class="status-badge">In development</div>
+          <h3>Freelance Marketplace — WorkForge</h3>
+          <p class="work-desc">A lightweight marketplace where clients post small tasks, freelancers apply, and progress is tracked through a simple dashboard.</p>
+          <div class="work-features">
+            <span>Task posting</span>
+            <span>Applications</span>
+            <span>Progress dashboard</span>
+          </div>
+        </div>
+        <div class="work-stack">
+          React<br>Express<br>MongoDB
+        </div>
+      </div>
+
+      <div class="work-item">
+        <div class="work-index">03</div>
+        <div class="work-body">
+          <div class="status-badge">Planned</div>
+          <h3>AI Resume Builder</h3>
+          <p class="work-desc">Users enter their skills and experience; the app generates a polished, professional resume and exports it as a PDF.</p>
+          <div class="work-features">
+            <span>AI-generated content</span>
+            <span>PDF export</span>
+            <span>Editable templates</span>
+          </div>
+        </div>
+        <div class="work-stack">
+          Next.js<br>OpenAI API<br>PDF Generator
+        </div>
+      </div>
+
+      <div class="work-item">
+        <div class="work-index">04</div>
+        <div class="work-body">
+          <div class="status-badge">Planned</div>
+          <h3>Social Content Generator</h3>
+          <p class="work-desc">Enter a topic and generate captions, hashtags, and post ideas — with an optional script generator for short-form video.</p>
+          <div class="work-features">
+            <span>Caption &amp; hashtag generation</span>
+            <span>Post ideas</span>
+            <span>Script generator</span>
+          </div>
+        </div>
+        <div class="work-stack">
+          React<br>AI API
+        </div>
+      </div>
+
+      <div class="work-item">
+        <div class="work-index">05</div>
+        <div class="work-body">
+          <div class="status-badge">Planned</div>
+          <h3>Personal Productivity Dashboard</h3>
+          <p class="work-desc">A unified personal system combining notes, tasks, weather, and an embedded AI assistant in one interface.</p>
+          <div class="work-features">
+            <span>Notes &amp; tasks</span>
+            <span>Weather</span>
+            <span>AI assistant chat</span>
+          </div>
+        </div>
+        <div class="work-stack">
+          React<br>Firebase
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section" id="process">
+  <div class="wrap">
+    <div class="section-label reveal">How it works</div>
+    <h2 class="reveal" style="animation-delay:.05s">Working with Flipdd</h2>
+    <p class="section-sub reveal" style="animation-delay:.1s">A straightforward process designed to keep projects clear, scoped, and moving.</p>
+
+    <div class="process reveal" style="animation-delay:.15s">
+      <div class="step">
+        <div class="step-num">Step 01</div>
+        <h3>Discovery call</h3>
+        <p>A short conversation to understand the problem, the users, and what a successful first version looks like.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">Step 02</div>
+        <h3>Scope &amp; plan</h3>
+        <p>A clear feature list, technology choices, and timeline — agreed before any work begins.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">Step 03</div>
+        <h3>Build</h3>
+        <p>Iterative development with regular check-ins, so feedback shapes the product as it's being built.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">Step 04</div>
+        <h3>Launch &amp; support</h3>
+        <p>Deployment, handover, and ongoing support for fixes, refinements, and future features.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="wrap">
+    <h2 class="reveal">Have a project in mind?</h2>
+    <p class="reveal" style="animation-delay:.05s">Get in touch to discuss your idea, get a scoped plan, and a realistic timeline for a working first version.</p>
+    <div class="cta-buttons reveal" style="animation-delay:.1s">
+      <a href="mailto:hello@flipdd.app" class="btn btn-primary">Email Flipdd</a>
+      <a href="#work" class="btn btn-secondary">View work</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; width:100%;">
+    <div class="logo">flip<span style="color:var(--accent)">dd</span></div>
+    <div>© 2026 Flipdd. All rights reserved.</div>
+  </div>
+</footer>
+
+</body>
+</html>
